@@ -1,9 +1,5 @@
-import HeroSection from '@/components/sections/hero/HeroSection';
+import HeroSection from '@/components/sections/HeroSection';
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-black">
-      <HeroSection />
-    </main>
-  );
+  return <HeroSection />;
 }

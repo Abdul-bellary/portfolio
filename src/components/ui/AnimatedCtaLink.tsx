@@ -1,43 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
-const ROTATING_WORDS = ['purpose.', 'intention.', 'passion.', 'impact.', 'something.'];
-
-const HOLD_DURATION_MS = 2800;
-const CHAR_ANIM_DURATION_MS = 620;
-const MAX_STAGGER_DELAY_MS = 480;
-
-const CTA_LABEL = 'VIEW PROJECTS';
 const CTA_CHAR_STAGGER_MS = 380;
 const CTA_CHAR_DURATION_MS = 440;
 const CTA_LINE_DURATION_MS = 960;
 
-function getRandomizedCharDelays(length: number, seed: number): number[] {
-  const indices = Array.from({ length }, (_, i) => i);
-
-  // Deterministic Fisher-Yates shuffle based on word + phase seed
-  let s = seed * 9301 + 49297;
-  for (let i = length - 1; i > 0; i--) {
-    s = (s * 9301 + 49297) % 233280;
-    const j = s % (i + 1);
-    const temp = indices[i];
-    indices[i] = indices[j];
-    indices[j] = temp;
-  }
-
-  const step = length > 1 ? MAX_STAGGER_DELAY_MS / (length - 1) : 0;
-  return indices.map((orderRank) => Math.round(orderRank * step));
+interface AnimatedCtaLinkProps {
+  label: string;
+  href: string;
 }
 
-function AnimatedProjectCta({
-  label = CTA_LABEL,
-  href = '#projects',
-}: {
-  label?: string;
-  href?: string;
-}) {
+export default function AnimatedCtaLink({ label, href }: AnimatedCtaLinkProps) {
   const [hoverState, setHoverState] = useState<'idle' | 'hovered' | 'unhovered'>('idle');
   const isHovered = hoverState === 'hovered';
 
@@ -160,75 +135,5 @@ function AnimatedProjectCta({
         )}
       </span>
     </a>
-  );
-}
-
-export default function HeroSection() {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [phase, setPhase] = useState<'entering' | 'exiting'>('entering');
-
-  useEffect(() => {
-    if (phase !== 'entering') return;
-
-    const holdTimer = setTimeout(() => {
-      setPhase('exiting');
-    }, HOLD_DURATION_MS);
-
-    return () => clearTimeout(holdTimer);
-  }, [phase, wordIndex]);
-
-  useEffect(() => {
-    if (phase !== 'exiting') return;
-
-    const totalExitTime = CHAR_ANIM_DURATION_MS + MAX_STAGGER_DELAY_MS + 60;
-
-    const nextTimer = setTimeout(() => {
-      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
-      setPhase('entering');
-    }, totalExitTime);
-
-    return () => clearTimeout(nextTimer);
-  }, [phase]);
-
-  const currentWord = ROTATING_WORDS[wordIndex];
-  const isEntering = phase === 'entering';
-  const charDelays = getRandomizedCharDelays(
-    currentWord.length,
-    wordIndex * 2 + (isEntering ? 1 : 2),
-  );
-
-  return (
-    <section className="relative min-h-screen w-full bg-black px-5 pt-20 sm:px-7 sm:pt-24 md:px-8 md:pt-28 lg:px-10">
-      <div className="max-w-4xl">
-        <h1 className="font-clash text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[1.02] font-normal tracking-[-0.03em] text-[#e0e0e0]">
-          <span className="block">Designed to</span>
-          <span className="block">
-            mean{' '}
-            <span className="inline-block whitespace-nowrap" aria-label={currentWord}>
-              {currentWord.split('').map((char, index) => (
-                <span
-                  key={`${wordIndex}-${phase}-${index}`}
-                  aria-hidden="true"
-                  style={{
-                    animationDelay: `${charDelays[index]}ms`,
-                  }}
-                  className={`inline-block will-change-[filter,opacity] ${
-                    isEntering
-                      ? 'animate-[charBlurIn_620ms_cubic-bezier(0.22,1,0.36,1)_both]'
-                      : 'animate-[charBlurOut_620ms_cubic-bezier(0.4,0,0.2,1)_both]'
-                  }`}
-                >
-                  {char}
-                </span>
-              ))}
-            </span>
-          </span>
-        </h1>
-
-        <div className="mt-7 pl-1 sm:mt-8 md:mt-9">
-          <AnimatedProjectCta />
-        </div>
-      </div>
-    </section>
   );
 }
