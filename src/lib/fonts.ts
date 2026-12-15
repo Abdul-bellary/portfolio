@@ -1,4 +1,18 @@
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
+
+export const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
 
 export const clashDisplay = localFont({
   src: [
