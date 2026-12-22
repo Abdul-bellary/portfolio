@@ -51,6 +51,8 @@
 
   --font-clash: var(--font-clash-display);
   --font-sans: var(--font-clash-display);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
