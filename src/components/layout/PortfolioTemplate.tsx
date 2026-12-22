@@ -9,7 +9,7 @@ export default function PortfolioTemplate({ children }: PortfolioTemplateProps) 
   return (
     <>
       <Header />
-      <main className="min-h-screen flex-1 bg-black">{children}</main>
+      <main className="min-h-svh flex-1 bg-black">{children}</main>
     </>
   );
 }
