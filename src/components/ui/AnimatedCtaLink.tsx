@@ -23,11 +23,19 @@ export default function AnimatedCtaLink({ label, href }: AnimatedCtaLinkProps) {
   return (
     <a
       href={href}
-      onMouseEnter={() => setHoverState('hovered')}
-      onMouseLeave={() => setHoverState('unhovered')}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') {
+          setHoverState('hovered');
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') {
+          setHoverState('unhovered');
+        }
+      }}
       onFocus={() => setHoverState('hovered')}
       onBlur={() => setHoverState('unhovered')}
-      className="group relative inline-flex cursor-pointer flex-col pt-3 pb-2.5 text-[#d8d8d8] select-none [--cta-shift:4rem] sm:[--cta-shift:4.5rem]"
+      className="group relative inline-flex cursor-pointer flex-col pt-3 pb-2.5 text-[#d8d8d8] transition-opacity duration-200 select-none [--cta-shift:3.5rem] before:absolute before:-inset-x-2 before:-inset-y-2 before:content-[''] active:opacity-75 sm:[--cta-shift:4.25rem] lg:[--cta-shift:4.5rem]"
     >
       <span className="relative flex items-center pr-[var(--cta-shift)]">
         {/* Left Arrow (slides in from left after text shifts right) */}
@@ -98,36 +106,21 @@ export default function AnimatedCtaLink({ label, href }: AnimatedCtaLinkProps) {
 
       {/* Bottom 1px Animated Underline */}
       <span className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1px] overflow-hidden">
-        {hoverState === 'idle' && <span className="absolute inset-0 bg-[#d8d8d8]" />}
-
-        {hoverState === 'hovered' && (
+        {hoverState === 'idle' ? (
+          <span className="absolute inset-0 bg-[#d8d8d8]" />
+        ) : (
           <>
             <span
+              key={`${hoverState}-out`}
               style={{
-                animation: `ctaLineOutRight ${CTA_LINE_DURATION_MS}ms cubic-bezier(0.4, 0, 0.2, 1) forwards`,
+                animation: `${isHovered ? 'ctaLineOutRight' : 'ctaLineOutLeft'} ${CTA_LINE_DURATION_MS}ms cubic-bezier(0.4, 0, 0.2, 1) forwards`,
               }}
               className="absolute inset-0 bg-[#d8d8d8] will-change-transform"
             />
             <span
+              key={`${hoverState}-in`}
               style={{
-                animation: `ctaLineInRight ${CTA_LINE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards`,
-              }}
-              className="absolute inset-0 bg-[#d8d8d8] will-change-transform"
-            />
-          </>
-        )}
-
-        {hoverState === 'unhovered' && (
-          <>
-            <span
-              style={{
-                animation: `ctaLineOutLeft ${CTA_LINE_DURATION_MS}ms cubic-bezier(0.4, 0, 0.2, 1) forwards`,
-              }}
-              className="absolute inset-0 bg-[#d8d8d8] will-change-transform"
-            />
-            <span
-              style={{
-                animation: `ctaLineInLeft ${CTA_LINE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards`,
+                animation: `${isHovered ? 'ctaLineInRight' : 'ctaLineInLeft'} ${CTA_LINE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards`,
               }}
               className="absolute inset-0 bg-[#d8d8d8] will-change-transform"
             />

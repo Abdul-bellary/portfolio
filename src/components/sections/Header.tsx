@@ -1,14 +1,29 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import HeaderActions from '@/components/common/HeaderActions';
-import NavigationMenu from '@/components/sections/NavigationMenu';
+import NavigationMenu from '@/components/sections/navigation-menu/NavigationMenu';
+import { portfolioAudioBus } from '@/lib/audioBus';
 
 const NAVIGATION_MENU_ID = 'site-navigation-menu';
 
 export default function Header() {
   const [isMuted, setIsMuted] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      void portfolioAudioBus.setMuted(true);
+    };
+  }, []);
+
+  const handleToggleAudio = useCallback(() => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    void portfolioAudioBus.setMuted(nextMuted).then((actualMuted) => {
+      setIsMuted(actualMuted);
+    });
+  }, [isMuted]);
 
   const handleCloseMenu = useCallback(() => {
     setIsMenuOpen(false);
@@ -22,7 +37,7 @@ export default function Header() {
             isMuted={isMuted}
             isMenuOpen={isMenuOpen}
             menuControlsId={NAVIGATION_MENU_ID}
-            onToggleAudio={() => setIsMuted((prev) => !prev)}
+            onToggleAudio={handleToggleAudio}
             onToggleMenu={() => setIsMenuOpen((prev) => !prev)}
           />
         </div>

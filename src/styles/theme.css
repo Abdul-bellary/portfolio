@@ -1,0 +1,84 @@
+:root {
+  /* Theme Colors (Dark Portfolio Setup) */
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --radius: 0.625rem;
+  --primary: #ffffff;
+  --primary-foreground: #0a0a0a;
+  --secondary: #171717;
+  --secondary-foreground: #a3a3a3;
+  --border: #262626;
+  --ring: #525252;
+
+  /* Typography Font Sizes (Fluid with clamp: Mobile <=512px -> Tablet 768px -> Desktop >=1024px) */
+  --font-h-one: clamp(1.5rem, 1rem + 1.5625vw, 2rem);
+  --font-h-two: clamp(1.25rem, 1rem + 0.78125vw, 1.5rem);
+  --font-h-three: clamp(1.125rem, 1rem + 0.390625vw, 1.25rem);
+  --font-h-four: clamp(0.8125rem, 0.625rem + 0.5859375vw, 1rem);
+  --font-body-large: clamp(0.8125rem, 0.625rem + 0.5859375vw, 1rem);
+  --font-body-medium: clamp(0.75rem, 0.625rem + 0.390625vw, 0.875rem);
+  --font-body-small: clamp(0.6875rem, 0.625rem + 0.1953125vw, 0.75rem);
+  --font-cta-1: clamp(0.8125rem, 0.625rem + 0.5859375vw, 1rem);
+  --font-cta-2: clamp(0.75rem, 0.625rem + 0.390625vw, 0.875rem);
+  --font-caption: clamp(0.6875rem, 0.625rem + 0.1953125vw, 0.75rem);
+  --font-labels: clamp(0.75rem, 0.625rem + 0.390625vw, 0.875rem);
+  --font-tags: clamp(0.5625rem, 0.5rem + 0.1953125vw, 0.625rem);
+
+  /* Typography Line Heights */
+  --line-h-one: clamp(2rem, 1.5rem + 1.5625vw, 2.5rem);
+  --line-h-two: clamp(1.75rem, 1.5rem + 0.78125vw, 2rem);
+  --line-h-three: clamp(1.5rem, 1.25rem + 0.78125vw, 1.75rem);
+  --line-h-four: clamp(1.125rem, 0.75rem + 1.171875vw, 1.5rem);
+  --line-body-large: clamp(1.125rem, 0.75rem + 1.171875vw, 1.5rem);
+  --line-body-medium: clamp(1rem, 0.75rem + 0.78125vw, 1.25rem);
+  --line-body-small: clamp(0.875rem, 0.75rem + 0.390625vw, 1rem);
+  --line-cta-1: clamp(1.125rem, 1rem + 0.390625vw, 1.25rem);
+  --line-cta-2: clamp(1rem, 0.75rem + 0.78125vw, 1.25rem);
+  --line-caption: clamp(0.875rem, 0.75rem + 0.390625vw, 1rem);
+  --line-labels: clamp(1rem, 0.75rem + 0.78125vw, 1.25rem);
+  --line-tags: clamp(0.6875rem, 0.625rem + 0.1953125vw, 0.75rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-clash: var(--font-clash-display);
+  --font-sans: var(--font-clash-display);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --text-h-one: var(--font-h-one);
+  --text-h-one--line-height: var(--line-h-one);
+  --text-h-two: var(--font-h-two);
+  --text-h-two--line-height: var(--line-h-two);
+  --text-h-three: var(--font-h-three);
+  --text-h-three--line-height: var(--line-h-three);
+  --text-h-four: var(--font-h-four);
+  --text-h-four--line-height: var(--line-h-four);
+  --text-body-large: var(--font-body-large);
+  --text-body-large--line-height: var(--line-body-large);
+  --text-body-medium: var(--font-body-medium);
+  --text-body-medium--line-height: var(--line-body-medium);
+  --text-body-small: var(--font-body-small);
+  --text-body-small--line-height: var(--line-body-small);
+  --text-cta-1: var(--font-cta-1);
+  --text-cta-1--line-height: var(--line-cta-1);
+  --text-cta-2: var(--font-cta-2);
+  --text-cta-2--line-height: var(--line-cta-2);
+  --text-caption: var(--font-caption);
+  --text-caption--line-height: var(--line-caption);
+  --text-labels: var(--font-labels);
+  --text-labels--line-height: var(--line-labels);
+  --text-tags: var(--font-tags);
+  --text-tags--line-height: var(--line-tags);
+}

@@ -1,0 +1,55 @@
+@keyframes thunderIconStrike {
+  0%,
+  56%,
+  100% {
+    opacity: 0.95;
+    transform: translate3d(0, -1px, 0) scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 6px rgba(16, 79, 129, 0.9)) brightness(1.15);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.24) rotate(-6deg);
+    filter: drop-shadow(0 0 10px rgba(230, 243, 252, 0.95))
+      drop-shadow(0 0 18px rgba(16, 79, 129, 1)) brightness(2.1);
+  }
+  64% {
+    opacity: 0.5;
+    transform: translate3d(0, -1px, 0) scale(0.96) rotate(3deg);
+    filter: drop-shadow(0 0 4px rgba(16, 79, 129, 0.6)) brightness(0.95);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.28) rotate(5deg);
+    filter: drop-shadow(0 0 12px rgba(230, 243, 252, 1)) drop-shadow(0 0 22px rgba(16, 79, 129, 1))
+      brightness(2.3);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate3d(0, -1px, 0) scale(1.06) rotate(-2deg);
+    filter: drop-shadow(0 0 9px rgba(16, 79, 129, 0.95)) brightness(1.4);
+  }
+}
+
+.animate-thunder-icon {
+  animation: thunderIconStrike 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hint-touch-only {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hint-pointer-only {
+    display: none;
+  }
+
+  .hint-touch-only {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-thunder-icon {
+    animation: none !important;
+  }
+}

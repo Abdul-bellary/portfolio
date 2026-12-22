@@ -1,0 +1,62 @@
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-clash text-foreground;
+  }
+
+  .h-one {
+    font-size: var(--font-h-one);
+    line-height: var(--line-h-one);
+  }
+  .h-two {
+    font-size: var(--font-h-two);
+    line-height: var(--line-h-two);
+  }
+  .h-three {
+    font-size: var(--font-h-three);
+    line-height: var(--line-h-three);
+  }
+  .h-four {
+    font-size: var(--font-h-four);
+    line-height: var(--line-h-four);
+  }
+
+  p,
+  .body-large {
+    font-size: var(--font-body-large);
+    line-height: var(--line-body-large);
+  }
+  .body-medium {
+    font-size: var(--font-body-medium);
+    line-height: var(--line-body-medium);
+  }
+  .body-small {
+    font-size: var(--font-body-small);
+    line-height: var(--line-body-small);
+  }
+
+  .cta-1 {
+    font-size: var(--font-cta-1);
+    line-height: var(--line-cta-1);
+  }
+  .cta-2 {
+    font-size: var(--font-cta-2);
+    line-height: var(--line-cta-2);
+  }
+
+  .caption {
+    font-size: var(--font-caption);
+    line-height: var(--line-caption);
+  }
+  .labels {
+    font-size: var(--font-labels);
+    line-height: var(--line-labels);
+  }
+  .tags {
+    font-size: var(--font-tags);
+    line-height: var(--line-tags);
+  }
+}

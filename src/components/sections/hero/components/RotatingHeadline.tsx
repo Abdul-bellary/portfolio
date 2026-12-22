@@ -51,7 +51,6 @@ export default function RotatingHeadline({
     if (phase !== 'exiting') return;
 
     const totalExitTime = CHAR_ANIM_DURATION_MS + MAX_STAGGER_DELAY_MS + 60;
-
     const nextTimer = setTimeout(() => {
       setWordIndex((prev) => (prev + 1) % words.length);
       setPhase('entering');
@@ -68,19 +67,17 @@ export default function RotatingHeadline({
   );
 
   return (
-    <h1 className="font-clash text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[1.02] font-normal tracking-[-0.03em] text-[#e0e0e0]">
+    <h1 className="font-clash text-[clamp(2rem,1.15rem+4.5vw,5.25rem)] leading-[1.05] font-medium tracking-[-0.03em] text-[#e0e0e0] sm:leading-[1.02]">
       <span className="block">{firstLine}</span>
-      <span className="block">
+      <span className="block whitespace-nowrap">
         {secondLinePrefix}{' '}
         <span className="inline-block whitespace-nowrap" aria-label={currentWord}>
           {currentWord.split('').map((char, index) => (
             <span
               key={`${wordIndex}-${phase}-${index}`}
               aria-hidden="true"
-              style={{
-                animationDelay: `${charDelays[index]}ms`,
-              }}
-              className={`inline-block will-change-[filter,opacity] ${
+              style={{ animationDelay: `${charDelays[index]}ms` }}
+              className={`inline-block will-change-[filter,opacity] motion-reduce:animate-none ${
                 isEntering
                   ? 'animate-[charBlurIn_620ms_cubic-bezier(0.22,1,0.36,1)_both]'
                   : 'animate-[charBlurOut_620ms_cubic-bezier(0.4,0,0.2,1)_both]'
